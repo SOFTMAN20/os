@@ -57,7 +57,13 @@ export default function App() {
   const shown = r?.events.slice(0, step) || []
   const waits = useMemo(() => ALGS.map(a => simulate(ps, a, +q, +age).avgWait), [ps, q, age])
   const maxW = Math.max(...waits) || 1, minW = Math.min(...waits)
-  const nav = [{ h: '#top', t: 'Simulator', i: LayoutGrid }, { h: '#processes', t: 'Processes', i: Users }, { h: '#analysis', t: 'Analysis', i: BarChart3 }]
+  const nav = [
+    { h: '#controls', t: 'Simulator', i: LayoutGrid },
+    { h: '#processes', t: 'Processes', i: Users },
+    { h: '#gantt', t: 'Gantt Timeline', i: BarChart3 },
+    { h: '#results', t: 'Simulation Results', i: BarChart3 },
+    { h: '#analysis', t: 'Analysis', i: BarChart3 }
+  ]
 
   return (
     <div id="top" className="min-h-screen font-sans">
@@ -107,7 +113,7 @@ export default function App() {
           </div>
         </section>
 
-        <Heading label="CONFIGURATION" title="Simulation controls"><span className="rounded-full border border-line px-3 py-1.5 text-[10px] font-semibold tracking-wider text-slate-300">{ps.length} / {MAX} PROCESSES</span></Heading>
+        <Heading id="controls" label="CONFIGURATION" title="Simulation controls"><span className="rounded-full border border-line px-3 py-1.5 text-[10px] font-semibold tracking-wider text-slate-300">{ps.length} / {MAX} PROCESSES</span></Heading>
         <section className={`${card} grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-[1.4fr_.8fr_1fr_auto] lg:items-end`}>
           <label className="block"><span className={eyebrow}>SCHEDULING ALGORITHM</span>
             <select className={`${field} mt-2`} value={alg} onChange={e => { A(e.target.value as Alg); R(null) }}>{ALGS.map(x => <option key={x}>{x}</option>)}</select></label>
@@ -145,7 +151,7 @@ export default function App() {
           </div>
         </section>
 
-        <Heading label="EXECUTION VIEW" title="Gantt timeline" sub={r ? 'Calculated CPU execution order.' : 'Run a simulation to generate the timeline.'}>
+        <Heading id="gantt" label="EXECUTION VIEW" title="Gantt timeline" sub={r ? 'Calculated CPU execution order.' : 'Run a simulation to generate the timeline.'}>
           {r && <>
             <button className={btn} onClick={() => { T(0); P(false) }}><RotateCcw size={15} />Reset</button>
             <button className={btn} onClick={() => T(v => Math.min(r.events.length, v + 1))}><StepForward size={15} />Step</button>
@@ -170,7 +176,7 @@ export default function App() {
         </section>
 
         {r && <>
-          <Heading label="PERFORMANCE METRICS" title="Simulation results"><button className={btn} onClick={csv}><Download size={15} />Export CSV</button></Heading>
+          <Heading id="results" label="PERFORMANCE METRICS" title="Simulation results"><button className={btn} onClick={csv}><Download size={15} />Export CSV</button></Heading>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {([['Average waiting', r.avgWait], ['Average turnaround', r.avgTat], ['Average response', r.avgResponse], ['CPU utilization', r.util.toFixed(2) + '%']] as [string, number | string][]).map(([a, b]) => (
               <div key={a} className={`${card} min-w-0 border-t-2 !border-t-brand p-4`}><small className="text-xs text-muted">{a}</small>
