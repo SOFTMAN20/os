@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { Play, Pause, Plus, Trash2, Shuffle, RotateCcw, StepForward, Download, Cpu, LayoutGrid, Users, BarChart3 } from 'lucide-react'
+import { Play, Pause, Plus, Trash2, Shuffle, RotateCcw, StepForward, Download, Cpu, LayoutGrid, Users, BarChart3, Activity, FileText } from 'lucide-react'
 import { sample, simulate, type Alg, type Process, type SimResult } from './scheduler'
 
 const colors = ['#8b7cff', '#27c6a0', '#ffb45c', '#e879a7', '#55a9f5', '#a5d66d', '#c58cff']
@@ -60,8 +60,8 @@ export default function App() {
   const nav = [
     { h: '#controls', t: 'Simulator', i: LayoutGrid },
     { h: '#processes', t: 'Processes', i: Users },
-    { h: '#gantt', t: 'Gantt Timeline', i: BarChart3 },
-    { h: '#results', t: 'Simulation Results', i: BarChart3 },
+    { h: '#gantt', t: 'Gantt Timeline', i: Activity },
+    { h: '#results', t: 'Simulation Results', i: FileText },
     { h: '#analysis', t: 'Analysis', i: BarChart3 }
   ]
 
@@ -87,16 +87,6 @@ export default function App() {
       </div>
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8 lg:ml-60 lg:max-w-none lg:px-10 xl:px-14">
-        <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <span className={eyebrow}>OPERATING SYSTEMS / LAB</span>
-            <h1 className="font-display mt-1 text-3xl font-bold tracking-tight text-white">CPU Scheduling Simulator</h1>
-            <p className="mt-1 max-w-xl text-sm text-muted">Visualize CPU execution, explore scheduling policies and compare performance.</p>
-          </div>
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-line px-3 py-2 text-[10px] font-semibold tracking-wider text-slate-300">
-            <i className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />SIMULATION ENVIRONMENT
-          </span>
-        </header>
 
         <section className="relative mt-8 overflow-hidden rounded-2xl border border-brand/40 bg-[radial-gradient(ellipse_at_85%_50%,#2d2a63,#171d36_60%,#131b2e)] p-7 sm:p-9">
           <div className="max-w-xl">
